@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrating VMware Virtual Machines Using Coriolis | SUSE® Virtualization  v1.9 (Latest)</title>
+    <link rel="canonical" href="https://documentation.suse.com/cloudnative/virtualization/v1.9/en/virtual-machines/vm-migration/coriolis-vmware-migration.html">
+    <link rel="prev" href="vendor-compatibility-comparison.html">
+    <link rel="next" href="../../storage/storage.html">
+    <meta name="description" content="Migrate virtual machines from VMware vSphere to SUSE Virtualization using Coriolis">
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../../../../_/css/site.css">
+<meta http-equiv="last-modified" content="2026-11-05"/>
+<link rel="stylesheet" href="../../../../../_/css/search.css">
+<link rel="icon" href="../../../../../_/img/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../../../../../_/css/font-styles.css">
+<link rel="stylesheet" href="../../../../../_/fonts/css/all.css">
+<link rel="stylesheet" href="../../../../../_/css/site-extra.css">
+<link rel="stylesheet" href="../../../../../_/css/vendor/tabs.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@100..800&display=swap&family=SUSE+Mono:ital,wght@0,100..800;1,100..800" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../_/css/vendor/light.css">
+<script src="/docserv/res/lightheaded/analytics.js" type="text/javascript"></script>
+<script type="module">
+  import { defineCustomElements, setAssetPath } from 'https://static.scc.suse.com/shared-header/1.19/shared-header.esm.js';
+  defineCustomElements();
+  setAssetPath("https://static.scc.suse.com/shared-header/1.19/assets");
+</script>
+<!-- Default English link -->
+<link href="https://documentation.suse.com/cloudnative/virtualization/v1.9/en/virtual-machines/vm-migration/coriolis-vmware-migration.html" hreflang="x-default" rel="alternate"/>
+<!-- Link for the currently processed page -->
+<link href="https://documentation.suse.com/cloudnative/virtualization/v1.9/en/virtual-machines/vm-migration/coriolis-vmware-migration.html" hrefLang="en-US" rel="alternate" />
+
+<!-- JSON-LD for doc metadata -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Migrating VMware Virtual Machines Using Coriolis | SUSE Virtualization v1.9",
+  "headline": "Migrating VMware Virtual Machines Using Coriolis",
+  "description": "Migrate virtual machines from VMware vSphere to SUSE Virtualization using Coriolis",
+  "inLanguage": "en",
+  "dateModified": "2026-11-05T00:00:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "SUSE Product & Solution Documentation Team",
+    "url": "https://documentation.suse.com"
+  },
+  "mentions": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SUSE Virtualization",
+      "softwareVersion": "v1.9",
+      "applicationCategory": "Cloud Infrastructure",
+      "operatingSystem": "Linux"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SUSE",
+    "url": "https://documentation.suse.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.suse.com/assets/img/suse-white-logo-green.svg"
+    }
+  }
+}
+</script>
+<!-- end JSON-LD for doc metadata -->
+
+<!-- SUVA - Begin Ask Geeko-->
+<!--
+searchUnifyChatbot ("Ask Geeko") Copyright ©2024 Grazitti Interactive - All Rights Reserved. NOTICE: All information contained herein is, and remains the property of Grazitti Interactive and its suppliers, if any. The intellectual and technical concepts contained herein are proprietary to Grazitti Interactive and its suppliers and may be covered by India, U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law. Dissemination of this information or reproduction of this material is strictly forbidden unless prior written permission is obtained from Grazitti Interactive.
+-->
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<script type="text/javascript" src="https://suse.searchunify.com/suva-resources/suva_clients_custom/c485cb3c-93d4-4942-99e8-91f3b8ca5636/Allow/an.js?c485cb3c-93d4-4942-99e8-91f3b8ca5636"></script>
+<script type="text/javascript" src="https://suse.searchunify.com/suva-resources/suva_clients_custom/c485cb3c-93d4-4942-99e8-91f3b8ca5636/js/index.js?q=gAAAAABp3JBN9VuEJTi5tFafLIMwgMkCPdJS3Qm56lSYx93ir3Twt9hgSvd3OHEt6-nYfSbY3yHq0Zv8PRPsSy4nbqZiaJ4cZvRc6ItVZdvwz9Urf35cH6OUyPOwdA0phlS-zVIznQ2rWW438p-91NlTHuxJuOFpnA=="></script>
+<link rel="stylesheet" href="https://suse.searchunify.com/suva-resources/suva_clients_custom/c485cb3c-93d4-4942-99e8-91f3b8ca5636/css/index.css">
+<div id="searchUnifyChatbot"></div>
+<!-- SUVA - End Ask Geeko-->
+<!--BEGIN QUALTRICS WEBSITE FEEDBACK SNIPPET-->
+<script type='text/javascript' src="../../../../../_/js/qualtrics.js" defer></script>
+<!--END QUALTRICS WEBSITE FEEDBACK SNIPPET-->
+    <script>var uiRootPath = '../../../../../_'</script>
+  </head>
+  <body class="article">
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({"startOnLoad":true});</script><shared-header
+    language="en"
+    application="documentation-portal"
+    enable-search='false'
+    languages='{
+        "en": { "label": "English", "url": "https://documentation.suse.com/en-us/" },
+        "de": { "label": "Deutsch", "url": "https://documentation.suse.com/de-de/" },
+        "fr": { "label": "Français", "url": "https://documentation.suse.com/fr-fr/" },
+        "es": { "label": "Español", "url": "https://documentation.suse.com/es-es/" },
+        "zh_CN": { "label": "中文", "url": "https://documentation.suse.com/zh-cn/" },
+        "pt_BR": { "label": "Português Brasileiro", "url": "https://documentation.suse.com/pt-br/" }
+    }'>
+</shared-header>
+<div class="body">
+<div class="nav-container" data-component="virtualization" data-version="v1.9">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button type="button" class="nav-menu-toggle" aria-label="Expand all navigation sections" title="Expand all navigation sections" style="display: none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22v-6M12 8V2M4 12H2M10 12H8M16 12h-2M22 12h-2"/>
+        <path class="nav-unfold-icon" d="m15 19-3 3-3-3m6-14-3-3-3 3"/>
+        <path class="nav-fold-icon" d="m15 19-3-3-3 3m6-14-3 3-3-3"/>
+      </svg>
+    </button>
+    <h3 class="title">SUSE® Virtualization</h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Release Notes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../release-notes/v1.9.1.html">SUSE Virtualization v1.9.1 Release Notes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Introduction</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../introduction/overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../introduction/deploy-ha-cluster.html">Deploy a High-Availability Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../introduction/deploy-singlenode-cluster.html">Deploy a Single-Node Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../introduction/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../introduction/document-conventions.html">Document Conventions</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Installation and Setup</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/requirements.html">Hardware and Network Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Installation Media</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/media/net-install.html">Net Install ISO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/media/install-binaries-mode.html">Install Binaries Only</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Installation Methods</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/methods/iso-install.html">ISO Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/methods/usb-install.html">USB Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/methods/pxe-boot-install.html">PXE Boot Installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Configuration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/config/configuration-file.html">Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/config/update-configuration.html">Update the Configuration After Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/config/settings.html">Settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../installation-setup/config/cloudinitcrd.html">CloudInit CRD</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/post-installation.html">Post-Installation Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/management-address.html">Management Address</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/external-disk.html">External Disk Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/authentication.html">Authentication</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/airgap.html">Air-Gapped Environment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../installation-setup/single-node-clusters.html">Single-Node Clusters</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Upgrades</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/upgrades.html">Upgrades</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-8-x-to-v1-9-x.html">Upgrade from v1.8.x to v1.9.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-8-x-to-v1-8-y.html">Upgrade from v1.8.x to v1.8.y</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-7-x-to-v1-8-x.html">Upgrade from v1.7.x to v1.8.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-7-x-to-v1-7-y.html">Upgrade from v1.7.x to v1.7.y</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-6-x-to-v1-7-x.html">Upgrade from v1.6.x to v1.7.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-6-x-to-v1-6-y.html">Upgrade from v1.6.x to v1.6.y</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-5-x-to-v1-6-x.html">Upgrade from v1.5.x to v1.6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-5-0-to-v1-5-2.html">Upgrade from v1.5.0 or v1.5.1 to v1.5.2</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/v1-5-0-to-v1-5-1.html">Upgrade from v1.5.0 to v1.5.1</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../upgrades/troubleshooting.html">Troubleshooting</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Migrating from Harvester</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../migration/migration.html">Migrating from Harvester</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Hosts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../hosts/hosts.html">Host Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../hosts/witness-node.html">Witness Node</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../hosts/vgpu-support.html">vGPU Support</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machines</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines.html">Virtual Machines</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machine Images</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-images/upload-image.html">Upload Images</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-images/custom-suse-images.html">Custom SUSE Virtual Machine Images</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-images/image-security.html">Image Security</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../create-vm.html">Create a Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../create-windows-vm.html">Create a Windows Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../create-windows-vm-cloudbaseinit.html">Creating Windows Virtual Machines Using Cloudbase-Init</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../edit-vm.html">Edit a Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../access-vm.html">Access to the Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../clone-vm.html">Clone a Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../backup-restore.html">Virtual Machine Backup, Snapshot &amp; Restore</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machine Resources</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/cpu-model-selection.html">CPU Model Selection</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/cpu-pinning.html">CPU Pinning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/cpu-limits.html">CPU Limits</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/resource-overcommit.html">Resource Overcommit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/cpu-memory-hotplug.html">CPU and Memory Hotplug</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/nic-hotplug.html">NIC Hotplug</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/volume-hotplug.html">Volume Hotplug</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../vm-resources/cdrom-hotplug.html">CD-ROM Hotplug</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machine Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="live-migration.html">Live Migration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="vendor-compatibility-comparison.html">Vendor Compatibility and Comparison Guide</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="coriolis-vmware-migration.html">Migrating VMware Virtual Machines Using Coriolis</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Storage</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/storage.html">Storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Volumes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../storage/volumes/create-volume.html">Create a Volume</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../storage/volumes/edit-volume.html">Edit a Volume</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../storage/volumes/clone-volume.html">Clone a Volume</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../storage/volumes/export-volume.html">Export a Volume to Image</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../storage/volumes/volume-snapshots.html">Volume Snapshots</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../storage/volumes/volume-security.html">Volume Security</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/storageclass.html">StorageClass</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/csidriver.html">Third-Party Storage Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/longhorn-v2-data-engine.html">Longhorn V2 Data Engine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/disk-filter-auto-provision.html">Disk Filtering and Automatic Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/storage-performance-options.html">Storage Performance Options</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/storage-migration.html">Storage Migration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../storage/storage-validator.html">Storage Validator</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Backup and Restore</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../backup-restore/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../backup-restore/definitions.html">Backup Definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../backup-restore/backup-types.html">Backup Types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../backup-restore/recommendations.html">RPO and RTO Recommendations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <a class="nav-link" href="../../backup-restore/tools.html">Backup Tools</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../backup-restore/integration-built-in.html">Built-in Virtual Machine Backup, Snapshot &amp; Restore</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../backup-restore/integration-velero.html">Integrating Velero</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../backup-restore/integration-veeam-kasten.html">Integrating Veeam Kasten</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../backup-restore/integration-cloudcasa.html">Integrating CloudCasa</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../backup-restore/best-practices.html">Backup and Restore Best Practices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Networking</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/cluster-network.html">Cluster Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/vm-network.html">VM Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/deep-dive.html">Networking Deep Dive</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/load-balancer.html">Load Balancer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/ip-pool.html">IP Pool</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/storage-network.html">Storage Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/rwx-network.html">RWX Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/vm-migration-network.html">VM Migration Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/kubeovn-vpc.html">Virtual Private Cloud</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/vpc-nat-gateway.html">VPC NAT Gateway</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/vm-isolation.html">Virtual Machine Isolation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/host-network-config.html">Host Network Configuration and Underlay Selection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/host-network-security.html">Host Network Security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/pure-underlay.html">Pure Underlay Networking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../networking/best-practices.html">Networking Best Practices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Cluster Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../cluster-management/kubevirt-components.html">KubeVirt Components</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../cluster-management/admin-access.html">Password Recovery for UI and Console User Accounts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../cluster-management/ssh-users.html">Creating Users with SSH Access to SUSE Virtualization Nodes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../cluster-management/additional-software.html">Installing Additional Software</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Security and Resilience</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../security-resilience/config-auth-file-security.html">Configuration and Authentication File Security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../security-resilience/pod-security-standards.html">Cluster Pod Security Standards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../security-resilience/ha-principles.html">High Availability Principles</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../security-resilience/failure-domains.html">Cluster Architecture and Failure Domains</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Observability</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../observability/logging.html">Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../observability/monitoring.html">Monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Add-ons</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/add-ons.html">Add-ons</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/harvester-seeder.html">Seeder</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/kubeovn-operator.html">Kube-OVN Operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/lvm-local-storage.html">CSI Driver LVM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/nvidia-driver-toolkit.html">NVIDIA Driver Toolkit</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/pcidevices-controller.html">PCI Devices Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/rancher-k3k.html">Rancher K3k Addon</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/rancher-vcluster.html">Rancher vCluster</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/suse-observability-agent.html">SUSE Observability Agent</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/virtual-machine-auto-balance.html">Virtual Machine Auto Balance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/vm-dhcp-controller.html">VM DHCP Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/vm-import-controller.html">VM Import Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../add-ons/upgrade-manager.html">Upgrade Manager</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Integrations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Rancher Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/rancher-integration.html">SUSE Rancher Prime Integration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/virtualization-management.html">Virtualization Management</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/rancher-rbac.html">Rancher Role-Based Access Control</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/overlay-underlay-guest-clusters.html">Underlay and Overlay Networking for Guest Clusters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Node Driver</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../../integrations/rancher/node-driver/node-driver.html">Harvester Node Driver</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../../integrations/rancher/node-driver/rke2-cluster.html">Creating an RKE2 Kubernetes Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../../integrations/rancher/node-driver/k3s-cluster.html">Creating a K3s Kubernetes Cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/cloud-provider.html">Harvester Cloud Provider</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/csi-driver.html">Harvester CSI Driver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/resource-quota.html">Resource Quotas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/rancher-terraform-provider.html">Rancher Terraform</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/import-vm.html">Import a Cluster Built on a SUSE® Virtualization VM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/harvester-ui-extension.html">Harvester UI Extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../integrations/rancher/bare-metal-workloads.html">Bare-Metal Workloads</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../integrations/terraform/terraform-provider.html">Terraform Provider</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Troubleshooting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/installation.html">Installation Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/operating-system.html">Operating System Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/cluster.html">Cluster Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/virtual-machines.html">Virtual Machine Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/monitoring.html">Monitoring Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/logging.html">Logging Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/rancher.html">SUSE Rancher Prime Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../troubleshooting/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Developer Content</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../developer/addon-development.html">Add-on Development Guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../api.html">API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">SUSE® Virtualization</span>
+    <span class="version">v1.9 (Latest)</span>
+  </div>
+  <ul class="components">
+    <li class="component">
+      <div class="title"><a href="../../../../../admission-controller/1.38/en/introduction.html">Admission Controller</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../admission-controller/1.39/en/introduction.html">1.39-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../admission-controller/1.38/en/introduction.html">1.38-latest</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.37/en/introduction.html">1.37</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.36/en/introduction.html">1.36</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.35/en/introduction.html">1.35</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.34/en/introduction.html">1.34</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.33/en/introduction.html">1.33</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.32/en/introduction.html">1.32</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.31/en/introduction.html">1.31</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.30/en/introduction.html">1.30</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.29/en/introduction.html">1.29</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../admission-controller/1.28/en/introduction.html">1.28</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../cluster-api/v0.28/en/index.html">Cluster API</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.29/en/index.html">0.29-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../cluster-api/v0.28/en/index.html">0.28</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.27/en/index.html">0.27</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.26/en/index.html">0.26</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.25/en/index.html">0.25</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.24/en/index.html">0.24</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.23/en/index.html">0.23</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.22/en/index.html">0.22</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.21/en/index.html">0.21</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.20/en/index.html">0.20</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.19/en/index.html">0.19</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.18/en/index.html">0.18</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.17/en/index.html">0.17</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.16/en/index.html">0.16</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.15/en/index.html">0.15</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.14/en/index.html">0.14</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.13/en/index.html">0.13</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.12/en/index.html">0.12</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../cluster-api/v0.11/en/index.html">0.11</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../continuous-delivery/next/en/index.html">Continuous Delivery</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../continuous-delivery/next/en/index.html">Next</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.17/en/index.html">0.17</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.16/en/index.html">0.16</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.15/en/index.html">0.15</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.14/en/index.html">0.14</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.13/en/index.html">0.13</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.12/en/index.html">0.12</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.11/en/index.html">0.11</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.10/en/index.html">0.10</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../continuous-delivery/v0.9/en/index.html">0.9</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../k3s/latest/en/introduction.html">K3s</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../k3s/latest/en/introduction.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../os-manager/1.9/en/index.html">OS Manager</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../os-manager/1.10/en/index.html">1.10-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../os-manager/1.9/en/index.html">1.9</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../os-manager/1.8/en/index.html">1.8</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../os-manager/1.7/en/index.html">1.7</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../os-manager/1.6/en/index.html">1.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../os-manager/1.5/en/index.html">1.5</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../rancher-ai/1.1.0/en/introduction.html">Rancher AI</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../rancher-ai/1.2.0/en/introduction.html">1.2.0-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../rancher-ai/1.1.0/en/introduction.html">1.1.0-latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../rancher-developer-access/latest/en/onboarding-and-implementation.html">Rancher Developer Access</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../rancher-developer-access/latest/en/onboarding-and-implementation.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../rke2/latest/en/introduction.html">RKE2</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../rke2/latest/en/introduction.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../runtime-enforcer/0.8/en/introduction.html">Runtime Enforcer</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../runtime-enforcer/0.9/en/introduction.html">0.9-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../runtime-enforcer/0.8/en/introduction.html">0.8</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../runtime-enforcer/0.7/en/introduction.html">0.7</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../suse-observability/latest/en/classic.html">SUSE Observability</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../suse-observability/latest/en/classic.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../rancher-srfa/latest/en/about-rancher/what-is-rancher.html">SUSE® Rancher for AWS</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../rancher-srfa/latest/en/about-rancher/what-is-rancher.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../rancher-manager/v2.15/en/about-rancher/what-is-rancher.html">SUSE® Rancher Manager</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../rancher-manager/v2.16/en/about-rancher/what-is-rancher.html">v2.16 (Unreleased)</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../rancher-manager/v2.15/en/about-rancher/what-is-rancher.html">v2.15</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../rancher-manager/v2.14/en/about-rancher/what-is-rancher.html">v2.14</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../rancher-manager/v2.13/en/about-rancher/what-is-rancher.html">v2.13</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../rancher-manager/v2.12/en/about-rancher/what-is-rancher.html">v2.12</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../rancher-manager/v2.11/en/about-rancher/what-is-rancher.html">v2.11</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../security/5.7/en/overview.html">SUSE® Security</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../security/5.7/en/overview.html">5.7</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../security/5.6/en/overview.html">5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../security/5.5/en/overview.html">5.5</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../security/5.4/en/overview.html">5.4</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../storage/1.12/en/longhorn-documentation.html">SUSE® Storage</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../storage/1.13/en/longhorn-documentation.html">1.13 (Dev)</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../storage/1.12/en/longhorn-documentation.html">1.12 (Latest)</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../storage/1.11/en/longhorn-documentation.html">1.11</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../storage/1.10/en/longhorn-documentation.html">1.10</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../storage/1.9/en/longhorn-documentation.html">1.9</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../suse-virtual-clusters/1.2.0/en/release-notes/version-1.2.0.html">SUSE® Virtual Clusters</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../suse-virtual-clusters/1.3.0/en/introduction.html">v1.3.0 (Dev)</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../suse-virtual-clusters/1.2.0/en/release-notes/version-1.2.0.html">v1.2.0-latest</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../suse-virtual-clusters/1.1.0/en/release-notes/version-1.1.0.html">v1.1.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../suse-virtual-clusters/1.0.2/en/release-notes/version-1.0.2.html">v1.0.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../suse-virtual-clusters/v1.0.1/en/introduction.html">v1.0.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../suse-virtual-clusters/v1.0.0/en/introduction.html">v1.0.0</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component is-current">
+      <div class="title"><a href="../../introduction/overview.html">SUSE® Virtualization</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../v1.10/en/introduction/overview.html">v1.10 (Dev)</a>
+        </li>
+        <li class="version is-current is-latest">
+          <a href="../../introduction/overview.html">v1.9 (Latest)</a>
+        </li>
+        <li class="version">
+          <a href="../../../../v1.8/en/introduction/overview.html">v1.8</a>
+        </li>
+        <li class="version">
+          <a href="../../../../v1.7/en/introduction/overview.html">v1.7</a>
+        </li>
+        <li class="version">
+          <a href="../../../../v1.6/en/introduction/overview.html">v1.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../../v1.5/en/introduction/overview.html">v1.5</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../vulnerability-scanner/0.12.0/en/introduction.html">Vulnerability Scanner</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../../vulnerability-scanner/0.13.0/en/introduction.html">0.13.0-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../../vulnerability-scanner/0.12.0/en/introduction.html">0.12.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../../../vulnerability-scanner/0.11.3/en/introduction.html">0.11.3</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+<ul>
+    <li>
+  <a class="home-link-dsc" href="https://documentation.suse.com" title="SUSE Documentation Home" aria-label="SUSE Documentation Home"></a>
+    </li>
+    <li>
+      <a href="https://documentation.suse.com/cloudnative/virtualization" title="SUSE Virtualization" aria-label="SUSE Documentation - SUSE Virtualization">
+        SUSE Virtualization
+      </a>
+    </li>
+      <li>
+          Virtual Machines
+      </li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">v1.9 (Latest)</button>
+  <div class="version-menu">
+    <a class="version is-missing" href="../../../../v1.10/en/introduction/overview.html">v1.10 (Dev)</a>
+    <a class="version is-current" href="coriolis-vmware-migration.html">v1.9 (Latest)</a>
+    <a class="version is-missing" href="../../../../v1.8/en/introduction/overview.html">v1.8</a>
+    <a class="version is-missing" href="../../../../v1.7/en/introduction/overview.html">v1.7</a>
+    <a class="version is-missing" href="../../../../v1.6/en/introduction/overview.html">v1.6</a>
+    <a class="version is-missing" href="../../../../v1.5/en/introduction/overview.html">v1.5</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/rancher/harvester-product-docs/edit/main/versions/v1.9/modules/en/pages/virtual-machines/vm-migration/coriolis-vmware-migration.adoc"><strong>Edit</strong></a></div>
+        <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <label class="visual-search-label-bc" for="search-input">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+          <input label="Search" aria-label="Search" id="search-input" type="text" placeholder="Search the docs" >
+          <label class="filter checkbox" style="display: none">
+            <input type="checkbox" data-facet-filter="component:virtualization" checked> Only this project
+          </label>
+        </div>
+      </div>
+</div>
+  <div class="content">
+<aside
+  class="toc sidebar"
+  data-title="On this page" data-levels="2">
+  <div class="toc-menu">
+        <!-- start qualtrics -->
+    <div id='ZN_8qZUmklKYbBqAYe'><!--DO NOT REMOVE-CONTENTS PLACED HERE--></div>
+    <div id="qualtrics_container"></div>
+    <!-- end qualtrics -->
+  </div>
+</aside>
+
+<aside class="toc sidebar docsurvey-sidebar">
+  <div class="toc-menu">
+      </div>
+</aside>
+<article class="doc">
+<h1 class="page">Migrating VMware Virtual Machines Using Coriolis</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://cloudbase.it/coriolis/">Coriolis by Cloudbase</a> is a SUSE partner platform that migrates virtual machines into SUSE Virtualization from an external appliance. For a comparison with other migration tools, see <a href="vendor-compatibility-comparison.html" class="xref page">Vendor Compatibility and Comparison Guide</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<div class="title">Coriolis terminology</div>
+<p>This guide uses the terms shown on the current Coriolis Web UI:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Transfer</strong>: The object that copies the disks of one or more virtual machines to SUSE Virtualization. A transfer has one of two types: <strong>Replica</strong> (supports repeated incremental syncs) or <strong>Migration</strong>.</p>
+</li>
+<li>
+<p><strong>Execution</strong>: A single sync run of a transfer.</p>
+</li>
+<li>
+<p><strong>Deployment</strong>: The cutover operation that creates the virtual machine on SUSE Virtualization from the transferred disks.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Older Coriolis documentation refers to transfers as <em>Replicas</em> and to deployments as <em>Migrations</em>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_strategy"><a class="anchor" href="#_strategy"></a>Strategy</h2>
+<div class="sectionbody">
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not run a single-stage cold migration on production disks. Copying multi-terabyte disks while a virtual machine is powered off causes hours of avoidable downtime.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Use a two-stage approach that copies disk data while the source virtual machine is still running:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Transfer executions (baseline and incremental syncs)</strong>: Create a transfer of type <strong>Replica</strong> while the virtual machine is running on VMware. Coriolis takes a snapshot, reads Changed Block Tracking (CBT) metadata, and copies baseline disks to SUSE Virtualization persistent volumes. Run additional executions leading up to the maintenance window to copy only changed blocks.</p>
+</li>
+<li>
+<p><strong>Cutover (final sync and deployment)</strong>: During the maintenance window, run a final execution with the <strong>Shutdown Instance(s)</strong> option enabled. Coriolis shuts down the VMware virtual machine and copies the final disk delta. Next, deploy the transfer. Coriolis performs operating system morphing (injects VirtIO drivers and <code>cloud-init</code>) and boots the virtual machine on SUSE Virtualization.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a>Prerequisites</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_vmware_vsphere"><a class="anchor" href="#_vmware_vsphere"></a>VMware vSphere</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Snapshots</strong>: Delete orphaned snapshots before enabling CBT or creating the transfer.</p>
+</li>
+<li>
+<p><strong>Changed Block Tracking (CBT)</strong>: Set <code>ctkEnabled = true</code> on all virtual disks, or select <strong>Automatically Enable CBT</strong> in the transfer&#8217;s source options. The automatic option requires that the virtual machine has no existing snapshots. Disk mode must be set to <strong>Dependent</strong>. Independent disks and Raw Device Mappings (RDMs) do not support CBT incremental syncs.</p>
+</li>
+<li>
+<p><strong>File system free space</strong>: Ensure the guest operating system&#8217;s <code>/boot</code> and <code>/</code> (root) file systems have at least 15–20% (or 1–2 GB) of free space. The morphing step mounts these partitions to install VirtIO drivers, rebuild <code>initramfs</code>/<code>initrd</code>, and configure <code>qemu-guest-agent</code>. If either partition lacks sufficient space, morphing fails.</p>
+</li>
+<li>
+<p><strong>Guest package repositories</strong>: Operating system morphing installs packages inside the guest. SUSE Linux Enterprise Server guests must have a valid registration and reachable repositories (SUSE Customer Center, RMT, or SUSE Multi-Linux Manager). Otherwise, morphing fails with the error <code>Failed to activate SLES module</code>.</p>
+</li>
+<li>
+<p><strong>VMware Tools</strong>: Ensure VMware Tools is running and reporting guest operating system and network information to vCenter. Coriolis relies on VMware Tools to snapshot the source virtual machine and to read network configurations prior to cutover. Virtual machine templates cannot be transferred.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_suse_virtualization"><a class="anchor" href="#_suse_virtualization"></a>SUSE Virtualization</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Version</strong>: v1.7, v1.8, or v1.9</p>
+</li>
+<li>
+<p><strong>Target namespace</strong>: For example, <code>workload-migration</code>. Coriolis creates the namespace if it does not exist.</p>
+</li>
+<li>
+<p><strong>StorageClass</strong>: <code>harvester-longhorn</code> (or another active StorageClass) with sufficient free capacity.</p>
+</li>
+<li>
+<p><strong>VolumeSnapshotClass</strong>: A VolumeSnapshotClass for the same CSI driver as the target StorageClass (for example, <code>longhorn-snapshot</code> for <code>harvester-longhorn</code>). During deployment, Coriolis snapshots the transferred volumes and creates the final volumes from those snapshots.</p>
+</li>
+<li>
+<p><strong>KubeConfig</strong>: Downloaded from the SUSE Virtualization UI (<strong>Support &#8594; Download KubeConfig</strong>).</p>
+</li>
+<li>
+<p><strong>Worker images</strong>: Ensure the required worker images are uploaded. For image setup instructions, see <a href="https://cloudbase.it/kubevirt-harvester-as-a-destination-cloud/#:~:text=Temporary%20worker%20image%20for%20Replica%2FMigration">Temporary worker image for Replica/Migration</a> in the Coriolis documentation.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Linux</strong>: Cloud image (for example, <code>Leap-16.0-Minimal-VM.x86_64-Cloud.qcow2</code>). Coriolis treats every image that is not labeled <code>harvesterhci.io/os-type: windows</code> as a Linux image.</p>
+</li>
+<li>
+<p><strong>Windows</strong>: Windows Server image with VirtIO or VMDP drivers and Cloudbase-Init, labeled <code>harvesterhci.io/os-type: windows</code>. For more information, see <a href="../create-windows-vm-cloudbaseinit.html" class="xref page">Creating Windows Virtual Machines Using Cloudbase-Init</a>.</p>
+</li>
+<li>
+<p><strong>UEFI</strong>: If the worker image itself boots with UEFI, add the annotation <code>vm.boot/firmware: uefi</code> to the image.</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Worker images must be bootable disk images. Do not select ISO installer images, even though they appear in the worker image list.</p>
+</li>
+<li>
+<p>Coriolis accepts only SUSE Virtualization images. Container disk images (for example, <code>quay.io/containerdisks/ubuntu:22.04</code>) fail validation.</p>
+</li>
+<li>
+<p>The StorageClass of a worker image must use the <code>Immediate</code> volume binding mode. Coriolis waits for the worker&#8217;s root volume to be populated before it creates the worker virtual machine. With a <code>WaitForFirstConsumer</code> StorageClass, the volume remains in the <code>PendingPopulation</code> phase until the operation times out.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_coriolis"><a class="anchor" href="#_coriolis"></a>Coriolis</h3>
+<div class="paragraph">
+<p>You must download the Coriolis Appliance directly from the <a href="https://scc.suse.com/download_coriolis_software">SUSE Customer Center (SCC)</a> and deploy it on SUSE Virtualization or a separate management cluster.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not deploy the appliance on the source VMware cluster scheduled for decommissioning.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>vCPU</strong>: 4 cores (8 cores for 4 or more concurrent disk transfers)</p>
+</li>
+<li>
+<p><strong>Memory</strong>: 8 GB RAM (16 GB for high concurrency)</p>
+</li>
+<li>
+<p><strong>Disk</strong>: 40 GB NVMe or fast SSD</p>
+</li>
+<li>
+<p><strong>Network</strong>: 10 GbE interface with access to both management and migration VLANs</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You must also obtain the appliance ID, generate a license key, and activate the license. For instructions, see <a href="#_appliance_image_license_key">Coriolis Appliance image and license key</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_networking"><a class="anchor" href="#_networking"></a>Networking</h3>
+<div class="sect3">
+<h4 id="_network_paths"><a class="anchor" href="#_network_paths"></a>Network paths</h4>
+<div class="paragraph">
+<p>Open these network paths before running migrations:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Source</th>
+<th class="tableblock halign-left valign-top">Destination</th>
+<th class="tableblock halign-left valign-top">Protocol</th>
+<th class="tableblock halign-left valign-top">Port</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coriolis Appliance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VMware vCenter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">443</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inventory querying and snapshot management</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Requires vSphere Read + Snapshot permissions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coriolis Appliance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All ESXi hosts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">902</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disk block transfer via NFC / OpenVixDiskLib</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Critical</strong>: vCenter returns ESXi hostnames as FQDNs. Coriolis must be able to resolve every ESXi FQDN via DNS or <code>/etc/hosts</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coriolis Appliance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SUSE Virtualization VIP or API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">443</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes and KubeVirt API calls</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authenticated with the downloaded SUSE Virtualization <code>kubeconfig</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coriolis Appliance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Worker virtual machines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Worker orchestration and operating system morphing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Temporary workers boot on the SUSE Virtualization VM migration network.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coriolis Appliance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Worker virtual machines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6677</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fast disk data streaming to destination PVCs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recommended protocol (<strong>Data Transfer Mechanism</strong>: <code>HTTPS</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coriolis Appliance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Worker virtual machines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5986</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows worker orchestration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required only when using a Windows worker for operating system morphing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appliance and workers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DNS or NTP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UDP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">53 or 123</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hostname resolution and time synchronization</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clock skew causes TLS authentication and API token failures.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<div class="title">ESXi host FQDN resolution</div>
+<p>vCenter delegates NFC disk streams to the ESXi host running the virtual machine, returning the host&#8217;s <strong>FQDN</strong> rather than its IP address. If the Coriolis Appliance cannot resolve that FQDN, disk transfers fail immediately on port 902. If internal DNS does not resolve ESXi hostnames, add them to <code>/etc/hosts</code> on the Coriolis Appliance.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_dhcp_on_the_vm_migration_network"><a class="anchor" href="#_dhcp_on_the_vm_migration_network"></a>DHCP on the VM migration network</h4>
+<div class="paragraph">
+<p>An active DHCP server on the SUSE Virtualization VM migration network is strongly recommended. During disk copy and operating system morphing, Coriolis boots temporary worker virtual machines that attach target PVCs, format file systems, install drivers, and stream data over TCP ports 22 (SSH) and 6677 (HTTPS). DHCP allows these temporary workers to automatically acquire IP addresses upon booting.</p>
+</div>
+<div class="paragraph">
+<p>Coriolis also retains the existing network configuration of the target workload virtual machines. The migrated virtual machine keeps the MAC address of the source network interface, and static IP settings inside the guest are preserved. Do not select the <strong>Set DHCP</strong> option if you want to keep static IP addresses. That option reconfigures all guest network interfaces to use DHCP during operating system morphing.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<div class="title">Static IP template alternative for workers</div>
+<p>If DHCP is not available on the migration network, you must use custom worker template images preconfigured with static IP addresses. Note that each static template supports only one concurrent transfer task.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_dedicated_migration_vlan"><a class="anchor" href="#_dedicated_migration_vlan"></a>Dedicated migration VLAN</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Create a virtual machine network for the migration VLAN. On the SUSE Virtualization UI, go to <strong>Networks &#8594; Virtual Machine Networks</strong>, click <strong>Create</strong>, and select the <strong>L2VlanNetwork</strong> type and the VLAN ID. In Kubernetes, a virtual machine network is a NetworkAttachmentDefinition (NAD) resource. For more information, see <a href="../../networking/vm-network.html" class="xref page">VM Network</a>.</p>
+<div class="paragraph">
+<p>Coriolis lists virtual machine networks in the <code>&lt;namespace&gt;/&lt;name&gt;</code> format (for example, <code>default/migration-vlan</code>).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This network is not related to the <a href="../../networking/vm-migration-network.html" class="xref page">VM Migration Network</a> setting, which isolates live migration traffic between SUSE Virtualization nodes.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Ensure the DHCP service on this VLAN has a sufficiently large address pool to support concurrent worker virtual machines (each active disk copy requires one worker).</p>
+</li>
+<li>
+<p>Ensure the Coriolis Appliance can reach this subnet on TCP ports 22 and 6677.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_appliance_image_license_key"><a class="anchor" href="#_appliance_image_license_key"></a>Coriolis Appliance image and license key</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Download the Coriolis Appliance directly from the <a href="https://scc.suse.com/download_coriolis_software">SUSE Customer Center (SCC)</a>.</p>
+<div class="paragraph">
+<p>The SCC provides the image directly in the correct format for your platform. Import the downloaded image into SUSE Virtualization under <strong>Images</strong> to launch the appliance virtual machine.</p>
+</div>
+</li>
+<li>
+<p>Obtain the Appliance ID.</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Boot the Coriolis virtual machine.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>In the serial console, option <code>2</code> displays the initial <code>admin</code> password, while option <code>4</code> configures a static IP if the network has no DHCP.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>In a browser, open <code>https://&lt;appliance-ip&gt;</code> and log in.</p>
+</li>
+<li>
+<p>Click the user icon, and then select <strong>About Coriolis</strong>.</p>
+</li>
+<li>
+<p>Copy the appliance ID.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Generate the license key in SCC.</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Log in to the <a href="https://scc.suse.com/">SUSE Customer Center (SCC)</a>.</p>
+</li>
+<li>
+<p>Under your Coriolis subscription, click <strong>Generate License Key</strong>.</p>
+</li>
+<li>
+<p>Paste the appliance ID.</p>
+</li>
+<li>
+<p>Copy the generated license key.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Activate the license key.</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>On the Coriolis Web UI, go to <strong>About Coriolis</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Add license</strong>.</p>
+</li>
+<li>
+<p>Paste the license key, and click <strong>Add License</strong>.</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_migration"><a class="anchor" href="#_migration"></a>Migration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Perform the following steps on the Coriolis Web UI.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><a href="#_registering_cloud_endpoints">Register the source and target cloud endpoints.</a></p>
+</li>
+<li>
+<p>(Optional) <a href="#_creating_minion_pool">Create a Minion Pool.</a></p>
+</li>
+<li>
+<p><a href="#_creating_executing_transfer">Create and execute the transfer.</a></p>
+</li>
+<li>
+<p><a href="#_cutting_over">Run the final execution and deploy the transfer.</a></p>
+</li>
+</ol>
+</div>
+<div class="sect2">
+<h3 id="_registering_cloud_endpoints"><a class="anchor" href="#_registering_cloud_endpoints"></a>Registering cloud endpoints</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Go to <strong>Cloud Endpoints</strong> and then select <strong>New &#8594; Endpoint</strong>.</p>
+</li>
+<li>
+<p>On the <strong>New Cloud Endpoint</strong> window, select <strong>VMware</strong> and configure the following settings:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>NAME</strong>: Name of the source endpoint</p>
+</li>
+<li>
+<p><strong>USERNAME</strong> and <strong>PASSWORD</strong>: Credentials for accessing VMware vCenter</p>
+</li>
+<li>
+<p><strong>HOST</strong>: Hostname or IP address of VMware vCenter</p>
+</li>
+<li>
+<p><strong>PORT</strong>: 443</p>
+</li>
+<li>
+<p><strong>ALLOW UNTRUSTED</strong>: Select this option if vCenter uses a self-signed certificate.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Validate and save</strong>.</p>
+</li>
+<li>
+<p>Select <strong>New &#8594; Endpoint</strong>.</p>
+</li>
+<li>
+<p>On the <strong>New Cloud Endpoint</strong> window, select <strong>SUSE Virtualization</strong> and configure the following settings:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>NAME</strong>: Name of the target endpoint</p>
+</li>
+<li>
+<p><strong>KUBE CONFIG</strong>: SUSE Virtualization kubeconfig (YAML) file</p>
+</li>
+<li>
+<p><strong>ALLOW UNTRUSTED</strong>: Select this option if the SUSE Virtualization API uses a self-signed certificate.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Validate and save</strong>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_creating_minion_pool"><a class="anchor" href="#_creating_minion_pool"></a>Creating a Minion Pool (optional)</h3>
+<div class="paragraph">
+<p>Coriolis relies on temporary virtual machines (commonly called "minion machines"), which it deploys on the source or destination platforms to perform various actions during transfer operations. By default, Coriolis creates these virtual machines on demand. To eliminate the provisioning overhead, you can configure a Minion Pool on the SUSE Virtualization destination endpoint:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Go to <strong>Minion Pools</strong> and then select <strong>New &#8594; Minion Pool</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Choose Minion Pool Endpoint</strong> screen, select the SUSE Virtualization endpoint and toggle the switch to <strong>Destination Minion Pool</strong>.</p>
+</li>
+<li>
+<p>Configure the required settings, including the namespace, migration network, migration image, and worker resources.</p>
+</li>
+<li>
+<p>Click <strong>Save</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>For sizing and pool management guidelines, see the <a href="https://cloudbase.it/coriolis-minion-pools-operations-and-usage/">Coriolis Minion Pools Operations and Usage Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_creating_executing_transfer"><a class="anchor" href="#_creating_executing_transfer"></a>Creating and executing the transfer (baseline and incremental syncs)</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Go to <strong>Transfers</strong> and then select <strong>New</strong>.</p>
+</li>
+<li>
+<p>Select <strong>Replica</strong> as the transfer type.</p>
+</li>
+<li>
+<p>On the <strong>Select your source cloud</strong> screen, select your VMware endpoint and then click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Source options</strong> screen, select <strong>Automatically Enable CBT</strong> if CBT is not already enabled on the source virtual machine.</p>
+</li>
+<li>
+<p>On the <strong>Select instances</strong> screen, select the virtual machines to be transferred and then click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Select your target cloud</strong> screen, select your SUSE Virtualization endpoint and then click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Target options</strong> screen, configure the following settings:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Namespace</strong>: Target namespace (for example, <code>workload-migration</code>)</p>
+</li>
+<li>
+<p><strong>Migration Network</strong>: Virtual machine network on the DHCP-enabled migration VLAN (for example, <code>default/migration-vlan</code>)</p>
+</li>
+<li>
+<p><strong>Migration Image Map</strong>: Worker image for each operating system type (Linux and Windows)</p>
+</li>
+<li>
+<p><strong>Snapshot Storage Class</strong>: VolumeSnapshotClass that matches the CSI driver of the target StorageClass (for example, <code>longhorn-snapshot</code>)</p>
+</li>
+<li>
+<p><strong>Migration Worker Disk Size</strong>: Root disk size of the worker virtual machines, in GiB. The default value is <code>15</code>.</p>
+</li>
+<li>
+<p><strong>Migration Worker CPU Limit</strong> and <strong>Migration Worker Memory Limit</strong>: Resources of the worker virtual machines</p>
+</li>
+<li>
+<p><strong>Data Transfer Mechanism</strong>: <code>HTTPS</code> (default)</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <strong>Migration Worker Disk Size</strong> value must be equal to or larger than the virtual size of the worker image. Coriolis creates the worker&#8217;s root volume by cloning the worker image, and a clone cannot be smaller than its source. Windows worker images are typically 32 GiB or larger, so the default value of 15 GiB causes the Windows worker to fail. The worker&#8217;s root volume is created on the StorageClass of the worker image.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>On the <strong>Networks</strong> screen, map VMware port groups to SUSE Virtualization virtual machine networks.</p>
+</li>
+<li>
+<p>On the <strong>Storage Mapping</strong> screen, select the target StorageClass (for example, <code>harvester-longhorn</code>). You can configure a default StorageClass and mappings for specific datastores or disks.</p>
+</li>
+<li>
+<p>On the <strong>Transfer Execution options</strong> screen, select <strong>Execute Now</strong> and leave <strong>Shutdown Instance(s)</strong> cleared.</p>
+</li>
+<li>
+<p>On the <strong>Summary</strong> screen, click <strong>Create</strong>.</p>
+<div class="paragraph">
+<p>The initial baseline execution copies disk data while the virtual machine runs uninterrupted.</p>
+</div>
+</li>
+<li>
+<p>Leading up to the cutover window, run periodic incremental syncs by opening the transfer and clicking <strong>Execute</strong>. Leave <strong>Shutdown Instance(s)</strong> cleared.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cutting_over"><a class="anchor" href="#_cutting_over"></a>Running the final execution and deploying the transfer</h3>
+<div class="paragraph">
+<p>Perform the following steps during the maintenance window:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the transfer and click <strong>Execute</strong>.</p>
+</li>
+<li>
+<p>Select <strong>Shutdown Instance(s)</strong> and start the execution.</p>
+<div class="paragraph">
+<p>Coriolis shuts down the VMware virtual machine and copies the final disk delta.</p>
+</div>
+</li>
+<li>
+<p>After the execution is completed, click <strong>Deploy</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Deploy Transfer</strong> screen, keep <strong>Clone Disks</strong> selected and leave <strong>Skip OS Morphing</strong> cleared.</p>
+</li>
+<li>
+<p>Click <strong>Deploy</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Once you click <strong>Deploy</strong>, Coriolis executes the following actions:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Creates snapshots of the transferred volumes and clones them to production PVCs. The transferred volumes remain intact for future executions.</p>
+</li>
+<li>
+<p>Boots a temporary worker virtual machine to perform operating system morphing and inject VirtIO drivers.</p>
+</li>
+<li>
+<p>Creates and starts the permanent virtual machine on SUSE Virtualization.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Deleting a transfer does not delete its disks. To remove the transferred volumes (named <code>coriolis-replica-&lt;vm-name&gt;-&lt;index&gt;</code>), open the transfer and select <strong>Delete Disks</strong> before deleting the transfer.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_verification"><a class="anchor" href="#_verification"></a>Verification</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After deployment completes, perform the following verification checks on the migrated virtual machine:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>On the SUSE Virtualization UI, open the virtual machine and click <strong>Console</strong>.</p>
+</li>
+<li>
+<p>Verify that the operating system boots successfully without kernel panics, boot loops, or missing root disk errors.</p>
+</li>
+<li>
+<p>Verify driver installation and guest agent status:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Linux</strong>: Run <code>systemctl status qemu-guest-agent</code>. Ensure disk devices appear as <code>/dev/vda</code> or <code>/dev/sda</code> using VirtIO drivers.</p>
+</li>
+<li>
+<p><strong>Windows</strong>: Open Device Manager and verify that there are no missing drivers or yellow warnings under <strong>Storage controllers</strong> or <strong>Network adapters</strong>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Verify network connectivity by confirming that the virtual machine retains its assigned IP address and can reach the default gateway and DNS server.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Coriolis attaches a <code>cloud-init</code> disk to the migrated virtual machine. On Linux guests, <code>cloud-init</code> treats the first boot as a new instance and regenerates the SSH host keys, so SSH clients display a host key warning. To prevent <code>cloud-init</code> and Cloudbase-Init from modifying existing user accounts, select <strong>Retain User Credentials</strong> in the transfer&#8217;s target options.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshooting"><a class="anchor" href="#_troubleshooting"></a>Troubleshooting</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Error</th>
+<th class="tableblock halign-left valign-top">Cause and resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Failed to snapshot the source VM. Reason: The operation is not supported on the object.</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The source is a template or VMware Tools is not running. Transfer a virtual machine with VMware Tools running.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Timed out waiting for DataVolume</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The worker&#8217;s root volume could not be created. Verify that <strong>Migration Worker Disk Size</strong> is equal to or larger than the worker image size and that the worker image&#8217;s StorageClass uses the <code>Immediate</code> volume binding mode.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Failed to validate image</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The worker image is not a SUSE Virtualization image (for example, a container disk). Upload the worker image to SUSE Virtualization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Failed to activate SLES module</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The SUSE Linux Enterprise Server guest is not registered or cannot reach its repositories. Register the guest before the final execution.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Failed creating PVC 'coriolis-replica-&lt;vm-name&gt;-0'. Reason: (409)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Another transfer of the same virtual machine already uses the target namespace. Delete the other transfer&#8217;s disks or use a different namespace.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="vendor-compatibility-comparison.html">Vendor Compatibility and Comparison Guide</a></span>
+  <span class="next"><a href="../../storage/storage.html">Storage</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<script src="../../../../../_/js/site.js"></script>
+<script src="../../../../../_/js/nav-menu-toggle.js"></script>
+<script src="../../../../../_/js/product-release.js"></script>
+<script async src="../../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../../_/js/vendor/lunr-languages.js"></script>
+<script src="../../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../../.." data-snippet-length="100" data-stylesheet="../../../../../_/css/search.css"></script>
+<script async src="../../../../../search-index.js"></script>
+<script src="../../../../../_/js/vendor/langSelection.js"></script>
+<script async src="../../../../../_/js/vendor/tabs.js"></script>
+
+
+<script src="../../../../../_/js/CNLanguageSwitcher.js"></script>
+  </body>
+</html>
