@@ -20,7 +20,7 @@ The repository is for the Antora playbook, which combines and generates the Prod
 
 [rancher/elemental-product-docs](https://github.com/rancher/elemental-product-docs)
 
-[rancher/kubewarden-product-docs](https://github.com/rancher/kubewarden-product-docs)
+[rancher/suse-security-product-docs](https://github.com/rancher/suse-security-product-docs)
 
 [rancher/product-docs-playbook](https://github.com/rancher/product-docs-playbook)
 
