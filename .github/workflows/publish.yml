@@ -74,9 +74,33 @@ jobs:
         run: make environment
       # Before the site build: the site build adds the PDFs and the PDF links
       # from build/pdf/.
+      # A PDF failure must not stop the publish. Without build/pdf/, the site
+      # build publishes the site without PDF links.
       - name: Generate PDFs
         if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
         run: make pdf PDF_PLAYBOOK=product-docs-playbook-remote.yml
+      # make pdf can exit with 0 when the PDF run fails (antora | tee), so
+      # examine the manifest, not the exit code.
+      - name: Check the PDFs
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          manifest=build/pdf/pdf-manifest.json
+          products=$(node -e 'const y=require("js-yaml");const o=y.load(require("fs").readFileSync("pdf-options.yml","utf8"));console.log([].concat(o.products||o.product).map(p=>p.product||p).join(" "))')
+          missing=
+          for p in $products; do
+            if ! { [ -f "$manifest" ] && grep -q "\"product\": \"$p\"" "$manifest"; }; then
+              missing="$missing $p"
+            fi
+          done
+          echo "### PDFs" >> "$GITHUB_STEP_SUMMARY"
+          for f in build/pdf/*.pdf; do
+            if [ -f "$f" ]; then echo "- ${f##*/}" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "No PDF for:$missing. Refer to the Generate PDFs step." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::No PDF for:$missing. The site has no PDF link for these products."
+          fi
       - name: Generate Site
         if: steps.check.outputs.skip != 'true'
         run: make remote
