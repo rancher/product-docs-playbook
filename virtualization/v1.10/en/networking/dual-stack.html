@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual-Stack IPv4-First Networking (Experimental) | SUSE® Virtualization  v1.10 (Dev)</title>
+    <link rel="prev" href="deep-dive.html">
+    <link rel="next" href="load-balancer.html">
+    <meta name="description" content="Dual-stack IPv4-first networking support in SUSE Virtualization v1.10.0">
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+<meta http-equiv="last-modified" content="2026-12-15"/>
+<link rel="stylesheet" href="../../../../_/css/search.css">
+<link rel="icon" href="../../../../_/img/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../../../../_/css/font-styles.css">
+<link rel="stylesheet" href="../../../../_/fonts/css/all.css">
+<link rel="stylesheet" href="../../../../_/css/site-extra.css">
+<link rel="stylesheet" href="../../../../_/css/vendor/tabs.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@100..800&display=swap&family=SUSE+Mono:ital,wght@0,100..800;1,100..800" rel="stylesheet">
+<link rel="stylesheet" href="../../../../_/css/vendor/light.css">
+<script src="/docserv/res/lightheaded/analytics.js" type="text/javascript"></script>
+<script type="module">
+  import { defineCustomElements, setAssetPath } from 'https://static.scc.suse.com/shared-header/1.19/shared-header.esm.js';
+  defineCustomElements();
+  setAssetPath("https://static.scc.suse.com/shared-header/1.19/assets");
+</script>
+<!-- Default English link -->
+<link href="https://documentation.suse.com/cloudnative/virtualization/v1.10/en/networking/dual-stack.html" hreflang="x-default" rel="alternate"/>
+<!-- Link for the currently processed page -->
+<link href="https://documentation.suse.com/cloudnative/virtualization/v1.10/en/networking/dual-stack.html" hrefLang="en-US" rel="alternate" />
+
+<!-- JSON-LD for doc metadata -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Dual-Stack IPv4-First Networking (Experimental) | SUSE Virtualization v1.10",
+  "headline": "Dual-Stack IPv4-First Networking (Experimental)",
+  "description": "Dual-stack IPv4-first networking support in SUSE Virtualization v1.10.0",
+  "inLanguage": "en",
+  "dateModified": "2026-12-15T00:00:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "SUSE Product & Solution Documentation Team",
+    "url": "https://documentation.suse.com"
+  },
+  "mentions": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SUSE Virtualization",
+      "softwareVersion": "v1.10",
+      "applicationCategory": "Cloud Infrastructure",
+      "operatingSystem": "Linux"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SUSE",
+    "url": "https://documentation.suse.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.suse.com/assets/img/suse-white-logo-green.svg"
+    }
+  }
+}
+</script>
+<!-- end JSON-LD for doc metadata -->
+
+<!-- SUVA - Begin Ask Geeko-->
+<!--
+searchUnifyChatbot ("Ask Geeko") Copyright ©2024 Grazitti Interactive - All Rights Reserved. NOTICE: All information contained herein is, and remains the property of Grazitti Interactive and its suppliers, if any. The intellectual and technical concepts contained herein are proprietary to Grazitti Interactive and its suppliers and may be covered by India, U.S. and Foreign Patents, patents in process, and are protected by trade secret or copyright law. Dissemination of this information or reproduction of this material is strictly forbidden unless prior written permission is obtained from Grazitti Interactive.
+-->
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<script type="text/javascript" src="https://suse.searchunify.com/suva-resources/suva_clients_custom/c485cb3c-93d4-4942-99e8-91f3b8ca5636/Allow/an.js?c485cb3c-93d4-4942-99e8-91f3b8ca5636"></script>
+<script type="text/javascript" src="https://suse.searchunify.com/suva-resources/suva_clients_custom/c485cb3c-93d4-4942-99e8-91f3b8ca5636/js/index.js?q=gAAAAABp3JBN9VuEJTi5tFafLIMwgMkCPdJS3Qm56lSYx93ir3Twt9hgSvd3OHEt6-nYfSbY3yHq0Zv8PRPsSy4nbqZiaJ4cZvRc6ItVZdvwz9Urf35cH6OUyPOwdA0phlS-zVIznQ2rWW438p-91NlTHuxJuOFpnA=="></script>
+<link rel="stylesheet" href="https://suse.searchunify.com/suva-resources/suva_clients_custom/c485cb3c-93d4-4942-99e8-91f3b8ca5636/css/index.css">
+<div id="searchUnifyChatbot"></div>
+<!-- SUVA - End Ask Geeko-->
+<!--BEGIN QUALTRICS WEBSITE FEEDBACK SNIPPET-->
+<script type='text/javascript' src="../../../../_/js/qualtrics.js" defer></script>
+<!--END QUALTRICS WEBSITE FEEDBACK SNIPPET-->
+    <script>var uiRootPath = '../../../../_'</script>
+  </head>
+  <body class="article">
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({"startOnLoad":true});</script><shared-header
+    language="en"
+    application="documentation-portal"
+    enable-search='false'
+    languages='{
+        "en": { "label": "English", "url": "https://documentation.suse.com/en-us/" },
+        "de": { "label": "Deutsch", "url": "https://documentation.suse.com/de-de/" },
+        "fr": { "label": "Français", "url": "https://documentation.suse.com/fr-fr/" },
+        "es": { "label": "Español", "url": "https://documentation.suse.com/es-es/" },
+        "zh_CN": { "label": "中文", "url": "https://documentation.suse.com/zh-cn/" },
+        "pt_BR": { "label": "Português Brasileiro", "url": "https://documentation.suse.com/pt-br/" }
+    }'>
+</shared-header>
+<div class="body">
+<div class="nav-container" data-component="virtualization" data-version="v1.10">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button type="button" class="nav-menu-toggle" aria-label="Expand all navigation sections" title="Expand all navigation sections" style="display: none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22v-6M12 8V2M4 12H2M10 12H8M16 12h-2M22 12h-2"/>
+        <path class="nav-unfold-icon" d="m15 19-3 3-3-3m6-14-3-3-3 3"/>
+        <path class="nav-fold-icon" d="m15 19-3-3-3 3m6-14-3 3-3-3"/>
+      </svg>
+    </button>
+    <h3 class="title">SUSE® Virtualization</h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Introduction</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction/overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction/deploy-ha-cluster.html">Deploy a High-Availability Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction/deploy-singlenode-cluster.html">Deploy a Single-Node Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introduction/document-conventions.html">Document Conventions</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Installation and Setup</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/requirements.html">Hardware and Network Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Installation Media</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/media/net-install.html">Net Install ISO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/media/install-binaries-mode.html">Install Binaries Only</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Installation Methods</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/methods/iso-install.html">ISO Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/methods/usb-install.html">USB Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/methods/pxe-boot-install.html">PXE Boot Installation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Configuration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/config/configuration-file.html">Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/config/update-configuration.html">Update the Configuration After Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/config/settings.html">Settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../installation-setup/config/cloudinitcrd.html">CloudInit CRD</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/post-installation.html">Post-Installation Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/management-address.html">Management Address</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/external-disk.html">External Disk Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/authentication.html">Authentication</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/airgap.html">Air-Gapped Environment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-setup/single-node-clusters.html">Single-Node Clusters</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Upgrades</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/upgrades.html">Upgrades</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-8-x-to-v1-9-x.html">Upgrade from v1.8.x to v1.9.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-8-x-to-v1-8-y.html">Upgrade from v1.8.x to v1.8.y</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-7-x-to-v1-8-x.html">Upgrade from v1.7.x to v1.8.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-7-x-to-v1-7-y.html">Upgrade from v1.7.x to v1.7.y</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-6-x-to-v1-7-x.html">Upgrade from v1.6.x to v1.7.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-6-x-to-v1-6-y.html">Upgrade from v1.6.x to v1.6.y</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-5-x-to-v1-6-x.html">Upgrade from v1.5.x to v1.6.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-5-0-to-v1-5-2.html">Upgrade from v1.5.0 or v1.5.1 to v1.5.2</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/v1-5-0-to-v1-5-1.html">Upgrade from v1.5.0 to v1.5.1</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../upgrades/troubleshooting.html">Troubleshooting</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Hosts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hosts/delete-node.html">Deleting a Node</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hosts/hosts.html">Host Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hosts/witness-node.html">Witness Node</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hosts/vgpu-support.html">vGPU Support</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machines</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/virtual-machines.html">Virtual Machines</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machine Images</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-images/upload-image.html">Upload Images</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-images/custom-suse-images.html">Custom SUSE Virtual Machine Images</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-images/image-security.html">Image Security</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/create-vm.html">Create a Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/create-windows-vm.html">Create a Windows Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/create-windows-vm-cloudbaseinit.html">Creating Windows Virtual Machines Using Cloudbase-Init</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/edit-vm.html">Edit a Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/access-vm.html">Access to the Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/clone-vm.html">Clone a Virtual Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../virtual-machines/backup-restore.html">Virtual Machine Backup, Snapshot &amp; Restore</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machine Resources</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/cpu-model-selection.html">CPU Model Selection</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/cpu-pinning.html">CPU Pinning</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/cpu-limits.html">CPU Limits</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/resource-overcommit.html">Resource Overcommit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/cpu-memory-hotplug.html">CPU and Memory Hotplug</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/nic-hotplug.html">NIC Hotplug</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/volume-hotplug.html">Volume Hotplug</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-resources/cdrom-hotplug.html">CD-ROM Hotplug</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Virtual Machine Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-migration/live-migration.html">Live Migration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../virtual-machines/vm-migration/vendor-compatibility-comparison.html">Vendor Compatibility and Comparison Guide</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Storage</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/storage.html">Storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Volumes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../storage/volumes/create-volume.html">Create a Volume</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../storage/volumes/edit-volume.html">Edit a Volume</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../storage/volumes/clone-volume.html">Clone a Volume</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../storage/volumes/export-volume.html">Export a Volume to Image</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../storage/volumes/volume-snapshots.html">Volume Snapshots</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../storage/volumes/volume-security.html">Volume Security</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/storageclass.html">StorageClass</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/csidriver.html">Third-Party Storage Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/longhorn-v2-data-engine.html">Longhorn V2 Data Engine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/disk-filter-auto-provision.html">Disk Filtering and Automatic Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/storage-performance-options.html">Storage Performance Options</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/storage-migration.html">Storage Migration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/storage-validator.html">Storage Validator</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Backup and Restore</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../backup-restore/introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../backup-restore/definitions.html">Backup Definitions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../backup-restore/backup-types.html">Backup Types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../backup-restore/recommendations.html">RPO and RTO Recommendations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <a class="nav-link" href="../backup-restore/tools.html">Backup Tools</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../backup-restore/integration-built-in.html">Built-in Virtual Machine Backup, Snapshot &amp; Restore</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../backup-restore/integration-velero.html">Integrating Velero</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../backup-restore/integration-veeam-kasten.html">Integrating Veeam Kasten</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../backup-restore/integration-cloudcasa.html">Integrating CloudCasa</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../backup-restore/best-practices.html">Backup and Restore Best Practices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Networking</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cluster-network.html">Cluster Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="vm-network.html">VM Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="deep-dive.html">Networking Deep Dive</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="dual-stack.html">Dual-Stack IPv4-First Networking (Experimental)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="load-balancer.html">Load Balancer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="ip-pool.html">IP Pool</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="storage-network.html">Storage Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="rwx-network.html">RWX Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="vm-migration-network.html">VM Migration Network</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="kubeovn-bgp.html">Advertise Overlay Networks Using BGP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="kubeovn-vpc.html">Virtual Private Cloud</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="kubeovn-vpc-express-gateway.html">Kube-OVN VPC Egress Gateway</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="vpc-nat-gateway.html">VPC NAT Gateway</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="vm-isolation.html">Virtual Machine Isolation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="host-network-config.html">Host Network Configuration and Underlay Selection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="host-network-security.html">Host Network Security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pure-underlay.html">Pure Underlay Networking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="best-practices.html">Networking Best Practices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Cluster Management</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster-management/kubevirt-components.html">KubeVirt Components</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster-management/admin-access.html">Password Recovery for UI and Console User Accounts</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster-management/ssh-users.html">Creating Users with SSH Access to SUSE Virtualization Nodes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster-management/additional-software.html">Installing Additional Software</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Security and Resilience</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security-resilience/config-auth-file-security.html">Configuration and Authentication File Security</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security-resilience/pod-security-standards.html">Cluster Pod Security Standards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security-resilience/ha-principles.html">High Availability Principles</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../security-resilience/failure-domains.html">Cluster Architecture and Failure Domains</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Observability</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../observability/logging.html">Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../observability/monitoring.html">Monitoring</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Add-ons</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/add-ons.html">Add-ons</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/harvester-seeder.html">Seeder</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/kubeovn-operator.html">Kube-OVN Operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/lvm-local-storage.html">CSI Driver LVM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/nvidia-driver-toolkit.html">NVIDIA Driver Toolkit</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/pcidevices-controller.html">PCI Devices Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/rancher-k3k.html">Rancher K3k Addon</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/rancher-vcluster.html">Rancher vCluster</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/suse-observability-agent.html">SUSE Observability Agent</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/virtual-machine-auto-balance.html">Virtual Machine Auto Balance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/vm-dhcp-controller.html">VM DHCP Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/vm-import-controller.html">VM Import Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../add-ons/upgrade-manager.html">Upgrade Manager</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Integrations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Rancher Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/rancher-integration.html">SUSE Rancher Prime Integration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/virtualization-management.html">Virtualization Management</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/rancher-rbac.html">Rancher Role-Based Access Control</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/overlay-underlay-guest-clusters.html">Underlay and Overlay Networking for Guest Clusters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Node Driver</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../integrations/rancher/node-driver/node-driver.html">Harvester Node Driver</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../integrations/rancher/node-driver/rke2-cluster.html">Creating an RKE2 Kubernetes Cluster</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../integrations/rancher/node-driver/k3s-cluster.html">Creating a K3s Kubernetes Cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/cloud-provider.html">Harvester Cloud Provider</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/csi-driver.html">Harvester CSI Driver</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/resource-quota.html">Resource Quotas</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/rancher-terraform-provider.html">Rancher Terraform</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/import-vm.html">Import a Cluster Built on a SUSE® Virtualization VM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/harvester-ui-extension.html">Harvester UI Extension</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../integrations/rancher/bare-metal-workloads.html">Bare-Metal Workloads</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../integrations/terraform/terraform-provider.html">Terraform Provider</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Troubleshooting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/installation.html">Installation Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/operating-system.html">Operating System Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/cluster.html">Cluster Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/virtual-machines.html">Virtual Machine Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/monitoring.html">Monitoring Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/logging.html">Logging Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/rancher.html">SUSE Rancher Prime Issues</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../troubleshooting/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle expand/collapse"></button>
+    <span class="nav-text">Developer Content</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer/addon-development.html">Add-on Development Guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../api.html">API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">SUSE® Virtualization</span>
+    <span class="version">v1.10 (Dev)</span>
+  </div>
+  <ul class="components">
+    <li class="component">
+      <div class="title"><a href="../../../../admission-controller/1.38/en/introduction.html">Admission Controller</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../admission-controller/1.39/en/introduction.html">1.39-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../admission-controller/1.38/en/introduction.html">1.38-latest</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.37/en/introduction.html">1.37</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.36/en/introduction.html">1.36</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.35/en/introduction.html">1.35</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.34/en/introduction.html">1.34</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.33/en/introduction.html">1.33</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.32/en/introduction.html">1.32</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.31/en/introduction.html">1.31</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.30/en/introduction.html">1.30</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.29/en/introduction.html">1.29</a>
+        </li>
+        <li class="version">
+          <a href="../../../../admission-controller/1.28/en/introduction.html">1.28</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../cluster-api/v0.28/en/index.html">Cluster API</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../cluster-api/v0.29/en/index.html">0.29-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../cluster-api/v0.28/en/index.html">0.28</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.27/en/index.html">0.27</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.26/en/index.html">0.26</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.25/en/index.html">0.25</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.24/en/index.html">0.24</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.23/en/index.html">0.23</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.22/en/index.html">0.22</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.21/en/index.html">0.21</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.20/en/index.html">0.20</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.19/en/index.html">0.19</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.18/en/index.html">0.18</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.17/en/index.html">0.17</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.16/en/index.html">0.16</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.15/en/index.html">0.15</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.14/en/index.html">0.14</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.13/en/index.html">0.13</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.12/en/index.html">0.12</a>
+        </li>
+        <li class="version">
+          <a href="../../../../cluster-api/v0.11/en/index.html">0.11</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../continuous-delivery/next/en/index.html">Continuous Delivery</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../continuous-delivery/next/en/index.html">Next</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.17/en/index.html">0.17</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.16/en/index.html">0.16</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.15/en/index.html">0.15</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.14/en/index.html">0.14</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.13/en/index.html">0.13</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.12/en/index.html">0.12</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.11/en/index.html">0.11</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.10/en/index.html">0.10</a>
+        </li>
+        <li class="version">
+          <a href="../../../../continuous-delivery/v0.9/en/index.html">0.9</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../k3s/latest/en/introduction.html">K3s</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../k3s/latest/en/introduction.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../os-manager/1.9/en/index.html">OS Manager</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../os-manager/1.10/en/index.html">1.10-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../os-manager/1.9/en/index.html">1.9</a>
+        </li>
+        <li class="version">
+          <a href="../../../../os-manager/1.8/en/index.html">1.8</a>
+        </li>
+        <li class="version">
+          <a href="../../../../os-manager/1.7/en/index.html">1.7</a>
+        </li>
+        <li class="version">
+          <a href="../../../../os-manager/1.6/en/index.html">1.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../../os-manager/1.5/en/index.html">1.5</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../rancher-ai/1.1.0/en/introduction.html">Rancher AI</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../rancher-ai/1.2.0/en/introduction.html">1.2.0-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../rancher-ai/1.1.0/en/introduction.html">1.1.0-latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../rancher-developer-access/latest/en/onboarding-and-implementation.html">Rancher Developer Access</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../rancher-developer-access/latest/en/onboarding-and-implementation.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../rke2/latest/en/introduction.html">RKE2</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../rke2/latest/en/introduction.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../runtime-enforcer/0.8/en/introduction.html">Runtime Enforcer</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../runtime-enforcer/0.9/en/introduction.html">0.9-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../runtime-enforcer/0.8/en/introduction.html">0.8</a>
+        </li>
+        <li class="version">
+          <a href="../../../../runtime-enforcer/0.7/en/introduction.html">0.7</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../suse-observability/latest/en/classic.html">SUSE Observability</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../suse-observability/latest/en/classic.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../rancher-srfa/latest/en/about-rancher/what-is-rancher.html">SUSE® Rancher for AWS</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../rancher-srfa/latest/en/about-rancher/what-is-rancher.html">Latest</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../rancher-manager/v2.16/en/about-rancher/what-is-rancher.html">SUSE® Rancher Manager</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../rancher-manager/v2.16/en/about-rancher/what-is-rancher.html">v2.16</a>
+        </li>
+        <li class="version">
+          <a href="../../../../rancher-manager/v2.15/en/about-rancher/what-is-rancher.html">v2.15</a>
+        </li>
+        <li class="version">
+          <a href="../../../../rancher-manager/v2.14/en/about-rancher/what-is-rancher.html">v2.14</a>
+        </li>
+        <li class="version">
+          <a href="../../../../rancher-manager/v2.13/en/about-rancher/what-is-rancher.html">v2.13</a>
+        </li>
+        <li class="version">
+          <a href="../../../../rancher-manager/v2.12/en/about-rancher/what-is-rancher.html">v2.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../security/5.7/en/overview.html">SUSE® Security</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../security/5.7/en/overview.html">5.7</a>
+        </li>
+        <li class="version">
+          <a href="../../../../security/5.6/en/overview.html">5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../../security/5.5/en/overview.html">5.5</a>
+        </li>
+        <li class="version">
+          <a href="../../../../security/5.4/en/overview.html">5.4</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../storage/1.12/en/longhorn-documentation.html">SUSE® Storage</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../storage/1.13/en/longhorn-documentation.html">1.13 (Dev)</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../storage/1.12/en/longhorn-documentation.html">1.12 (Latest)</a>
+        </li>
+        <li class="version">
+          <a href="../../../../storage/1.11/en/longhorn-documentation.html">1.11</a>
+        </li>
+        <li class="version">
+          <a href="../../../../storage/1.10/en/longhorn-documentation.html">1.10</a>
+        </li>
+        <li class="version">
+          <a href="../../../../storage/1.9/en/longhorn-documentation.html">1.9</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../suse-virtual-clusters/1.2.0/en/release-notes/version-1.2.0.html">SUSE® Virtual Clusters</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../suse-virtual-clusters/1.3.0/en/introduction.html">v1.3.0 (Dev)</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../suse-virtual-clusters/1.2.0/en/release-notes/version-1.2.0.html">v1.2.0-latest</a>
+        </li>
+        <li class="version">
+          <a href="../../../../suse-virtual-clusters/1.1.0/en/release-notes/version-1.1.0.html">v1.1.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../../suse-virtual-clusters/1.0.2/en/release-notes/version-1.0.2.html">v1.0.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../../suse-virtual-clusters/v1.0.1/en/introduction.html">v1.0.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../../suse-virtual-clusters/v1.0.0/en/introduction.html">v1.0.0</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component is-current">
+      <div class="title"><a href="../../../v1.9/en/introduction/overview.html">SUSE® Virtualization</a></div>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../introduction/overview.html">v1.10 (Dev)</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../v1.9/en/introduction/overview.html">v1.9 (Latest)</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.8/en/introduction/overview.html">v1.8</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.7/en/introduction/overview.html">v1.7</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.6/en/introduction/overview.html">v1.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.5/en/introduction/overview.html">v1.5</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../vulnerability-scanner/0.12.0/en/introduction.html">Vulnerability Scanner</a></div>
+      <ul class="versions">
+        <li class="version">
+          <a href="../../../../vulnerability-scanner/0.13.0/en/introduction.html">0.13.0-dev</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../vulnerability-scanner/0.12.0/en/introduction.html">0.12.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../../vulnerability-scanner/0.11.3/en/introduction.html">0.11.3</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+<ul>
+    <li>
+  <a class="home-link-dsc" href="https://documentation.suse.com" title="SUSE Documentation Home" aria-label="SUSE Documentation Home"></a>
+    </li>
+    <li>
+      <a href="https://documentation.suse.com/cloudnative/virtualization" title="SUSE Virtualization" aria-label="SUSE Documentation - SUSE Virtualization">
+        SUSE Virtualization
+      </a>
+    </li>
+      <li>
+          Networking
+      </li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">v1.10 (Dev)</button>
+  <div class="version-menu">
+    <a class="version is-current" href="dual-stack.html">v1.10 (Dev)</a>
+    <a class="version is-missing" href="../../../v1.9/en/introduction/overview.html">v1.9 (Latest)</a>
+    <a class="version is-missing" href="../../../v1.8/en/introduction/overview.html">v1.8</a>
+    <a class="version is-missing" href="../../../v1.7/en/introduction/overview.html">v1.7</a>
+    <a class="version is-missing" href="../../../v1.6/en/introduction/overview.html">v1.6</a>
+    <a class="version is-missing" href="../../../v1.5/en/introduction/overview.html">v1.5</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/rancher/harvester-product-docs/edit/main/versions/v1.10/modules/en/pages/networking/dual-stack.adoc"><strong>Edit</strong></a></div>
+        <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <label class="visual-search-label-bc" for="search-input">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+          <input label="Search" aria-label="Search" id="search-input" type="text" placeholder="Search the docs" >
+          <label class="filter checkbox" style="display: none">
+            <input type="checkbox" data-facet-filter="component:virtualization" checked> Only this project
+          </label>
+        </div>
+      </div>
+</div>
+  <div class="content">
+<aside
+  class="toc sidebar"
+  data-title="On this page" data-levels="2">
+  <div class="toc-menu">
+        <!-- start qualtrics -->
+    <div id='ZN_8qZUmklKYbBqAYe'><!--DO NOT REMOVE-CONTENTS PLACED HERE--></div>
+    <div id="qualtrics_container"></div>
+    <!-- end qualtrics -->
+  </div>
+</aside>
+
+<aside class="toc sidebar docsurvey-sidebar">
+  <div class="toc-menu">
+      </div>
+</aside>
+<article class="doc">
+    <div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This is unreleased documentation for SUSE® Virtualization v1.10 (Dev).</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+                        <h1 class="page">Dual-Stack IPv4-First Networking (Experimental)</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Available as of v1.10.0</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Dual-stack IPv4-first networking is an <strong>experimental</strong> feature. For information about feature maturity, see <a href="../introduction/document-conventions.html#_feature_labels" class="xref page">Feature Labels</a>.
+Do not use dual-stack networking in production environments without thorough evaluation in your target environment. IPv4-only clusters are not affected and remain fully supported.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>SUSE Virtualization v1.10.0 introduces experimental support for <strong>dual-stack IPv4-first</strong> networking. In this mode, a cluster supports both IPv4 and IPv6 addresses at the same time, and IPv4 remains the primary (default) address family. IPv6 is the secondary family and is used only where a component is explicitly configured and verified to use it.</p>
+</div>
+<div class="paragraph">
+<p>IPv4-first dual-stack is the first step in a staged rollout of IPv6 support. The following modes are <strong>not</strong> supported:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>IPv6-first dual-stack (<code>IPv6,IPv4</code>)</p>
+</li>
+<li>
+<p>IPv6-only single-stack</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Dual-stack is opt-in and additive. A cluster is a dual-stack cluster only when you select dual-stack networking during installation. All other clusters, including clusters upgraded from earlier versions, continue to run in IPv4-only mode, and their behavior does not change.</p>
+</div>
+<div class="paragraph">
+<p>When you enable dual-stack networking:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>RKE2 is configured with IPv4 as the primary address family for pods, services and cluster DNS.</p>
+</li>
+<li>
+<p>IPv6 is enabled at the kernel level and on the management interface of the node.</p>
+</li>
+<li>
+<p>SUSE Virtualization Services (such as <code>harvester</code>, <code>harvester-webhook</code>, <code>virt-api</code>, and <code>cdi-api</code>) and the Services of the built-in add-ons use <code>ipFamilyPolicy: PreferDualStack</code>, so that they receive both an IPv4 and an IPv6 cluster IP.</p>
+</li>
+<li>
+<p>Network-related settings and resources accept an optional IPv6 configuration alongside the existing IPv4 configuration.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each surface that accepts IPv6 input is listed in the following table.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Area</th>
+<th class="tableblock halign-left valign-top">What you can configure</th>
+<th class="tableblock halign-left valign-top">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Installation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dual-stack CIDRs for pods and services, dual-stack cluster DNS, and IPv4,IPv6 network type on each node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_install_a_dual_stack_cluster">Install a Dual-Stack Cluster</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Storage, VM migration, and RWX networks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rangeV6</code>, <code>rangeV6Start</code>, and <code>rangeV6End</code> in the <code>storage-network</code>, <code>vm-migration-network</code>, and <code>rwx-network</code> settings</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_dual_stack_storage_vm_migration_and_rwx_networks">Dual-Stack Storage, VM Migration, and RWX Networks</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Host networks (<code>HostNetworkConfig</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ipFamily</code> (<code>ipv4</code>, <code>ipv6</code>, <code>dual-ipv4-ipv6</code>), <code>hostMultiFamilyIPs</code> (IPv4 and IPv6 CIDRs) for static or DHCP VLAN sub-interfaces, and dual-stack underlay selection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="host-network-config.html" class="xref page">HostNetwork Configuration and Underlay Selection</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NTP servers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPv6 addresses in the <code>ntp-servers</code> setting</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installation-setup/config/settings.html#_ntp_servers" class="xref page"><code>ntp-servers</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_install_a_dual_stack_cluster"><a class="anchor" href="#_install_a_dual_stack_cluster"></a>Install a Dual-Stack Cluster</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You must select dual-stack networking when you install each node. The IP family of a cluster is determined at installation time (it is baked into the RKE2 configuration, etcd peer URLs, and the virtual IP configuration), so you cannot convert an existing IPv4-only cluster to dual-stack.</p>
+</div>
+<div class="sect2">
+<h3 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a>Prerequisites</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The management network must provide IPv6 connectivity to every node through router advertisements (SLAAC) or DHCPv6, in addition to IPv4. The installer checks for a non-link-local IPv6 address on the management interface (waiting for up to 15 seconds) and does not continue if one is not found.</p>
+</li>
+<li>
+<p>The installer prompts you to choose the network type when you create a cluster and when you join a node to a cluster. Choose the same network type for all nodes.</p>
+</li>
+<li>
+<p>The pod CIDR, service CIDR, and cluster DNS IPs must use the IPv4-first order. For example, <code>10.52.0.0/16,fd52::/56</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_installer_console"><a class="anchor" href="#_installer_console"></a>Installer Console</h3>
+<div class="paragraph">
+<p>On the management network configuration screen, select <strong>IPv4, IPv6 (dual-stack, IPv4-first)</strong> for the <strong>Network type</strong> field. The installer displays a warning that dual-stack networking is experimental. Press <strong>Enter</strong> again to confirm.</p>
+</div>
+<div class="paragraph">
+<p>When you choose dual-stack, the installer pre-fills the cluster network fields with the following values:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">IPv4-only default</th>
+<th class="tableblock halign-left valign-top">Dual-stack default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pod CIDR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10.52.0.0/16</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10.52.0.0/16,fd52::/56</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service CIDR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10.53.0.0/16</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10.53.0.0/16,fd53::/112</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster DNS IP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10.53.0.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10.53.0.10,fd53::a</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The installer validates the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>In dual-stack mode, the pod CIDR, service CIDR, and cluster DNS fields must each contain an IPv4 value followed by an IPv6 value, separated by a comma. IPv6-first or IPv6-only values are rejected.</p>
+</li>
+<li>
+<p>In IPv4-only mode, only a single IPv4 value is accepted.</p>
+</li>
+<li>
+<p>The pod CIDR and the service CIDR must not overlap.</p>
+</li>
+<li>
+<p>Each cluster DNS IP must be within the service CIDR of the same address family.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For more information about the console, see <a href="../installation-setup/methods/iso-install.html" class="xref page">ISO Installation</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_configuration_file"><a class="anchor" href="#_configuration_file"></a>Configuration File</h3>
+<div class="paragraph">
+<p>For automatic installations, set <a href="../installation-setup/config/configuration-file.html#_installip_families" class="xref page"><code>install.ip_families</code></a> and the dual-stack CIDR values in the SUSE Virtualization configuration file:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">install:
+  ip_families:
+    - IPv4
+    - IPv6
+  cluster_pod_cidr: 10.52.0.0/16,fd52::/56
+  cluster_service_cidr: 10.53.0.0/16,fd53::/112
+  cluster_dns: 10.53.0.10,fd53::a</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_management_interface_addressing"><a class="anchor" href="#_management_interface_addressing"></a>Management Interface Addressing</h3>
+<div class="paragraph">
+<p>In dual-stack mode, the installer configures the management interface with <code>[ipv6] method=auto</code>, so the IPv6 address is always assigned dynamically using SLAAC or DHCPv6, even when the IPv4 method is <strong>static</strong>. You can still configure the IPv4 address statically. Static IPv6 configuration of the management interface is not supported.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dual_stack_storage_vm_migration_and_rwx_networks"><a class="anchor" href="#_dual_stack_storage_vm_migration_and_rwx_networks"></a>Dual-Stack Storage, VM Migration, and RWX Networks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Available as of v1.10.0</p>
+</div>
+<div class="paragraph">
+<p>The <a href="../installation-setup/config/settings.html#_storage_network" class="xref page"><code>storage-network</code></a>, <a href="../installation-setup/config/settings.html#_vm_migration_network" class="xref page"><code>vm-migration-network</code></a>, and <a href="../installation-setup/config/settings.html#_rwx_network" class="xref page"><code>rwx-network</code></a> settings share the same network configuration. On a dual-stack cluster, you can add an IPv6 range to any of them in addition to the IPv4 range. SUSE Virtualization then creates the Multus <code>NetworkAttachmentDefinition</code> with both ranges in the Whereabouts <code>ipRanges</code> list, and Whereabouts allocates addresses from both ranges.</p>
+</div>
+<div class="sect2">
+<h3 id="_fields"><a class="anchor" href="#_fields"></a>Fields</h3>
+<div class="paragraph">
+<p>The following optional fields are available in the setting value. For <code>rwx-network</code>, add them to the <code>network</code> object (dedicated mode).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rangeV6</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPv6 CIDR of the network, such as <code>fd00::/120</code>. The value must be a subnet CIDR, not a host address.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rangeV6Start</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First address of the contiguous window within <code>rangeV6</code> that can be allocated. Required when <code>rangeV6</code> is set.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rangeV6End</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last address of the window. Required when <code>rangeV6</code> is set. It must not be before <code>rangeV6Start</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_rules"><a class="anchor" href="#_rules"></a>Rules</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>range</code> (IPv4) is required when <code>rangeV6</code> is set. IPv6-only configurations are rejected.</p>
+</li>
+<li>
+<p><code>rangeV6</code> is accepted only on dual-stack clusters. The webhook identifies a dual-stack cluster by checking that a Ready node has an IPv6 internal IP address. On IPv4-only clusters, the webhook rejects the setting.</p>
+</li>
+<li>
+<p><code>rangeV6Start</code> and <code>rangeV6End</code> must be within <code>rangeV6</code>. The <code>exclude</code> field applies to the IPv4 range only.</p>
+</li>
+<li>
+<p>The IPv4 range must meet the same requirements as on an IPv4-only cluster (see the prerequisites of the <a href="storage-network.html#_prerequisites" class="xref page">storage network</a>, <a href="vm-migration-network.html#_prerequisites" class="xref page">VM migration network</a>, and <a href="rwx-network.html#_prerequisites" class="xref page">RWX network</a>). The webhook checks the minimum number of required IP addresses against the combined count of the usable IPv4 addresses and the addresses in the IPv6 window.</p>
+</li>
+<li>
+<p>The overlap check between the three networks also compares the IPv6 windows. Windows that overlap are rejected.</p>
+</li>
+<li>
+<p>Whereabouts names the IP pool objects for IPv6 ranges by replacing the <code>:</code> characters of the network address with <code>-</code>, followed by <code>-</code> and the prefix length (for example, <code>fd00::/120</code> results in the pool <code>fd00---120</code>). This follows the <a href="https://github.com/k8snetworkplumbingwg/whereabouts/blob/master/pkg/storage/kubernetes/ipam.go#L124-L134">Whereabouts normalization</a>.</p>
+</li>
+<li>
+<p>Configuring an IPv6 range for the storage network does not make Longhorn dual-stack. See xref:_components_that_remain_single_stack[Components That Remain Single-Stack.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_examples"><a class="anchor" href="#_examples"></a>Examples</h3>
+<div class="paragraph">
+<p>Storage network:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: harvesterhci.io/v1beta1
+kind: Setting
+metadata:
+  name: storage-network
+value: '{"vlan":100,"clusterNetwork":"mgmt","range":"192.168.100.0/24","rangeV6":"fd00::/120","rangeV6Start":"fd00::10","rangeV6End":"fd00::50"}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>VM migration network:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: harvesterhci.io/v1beta1
+kind: Setting
+metadata:
+  name: vm-migration-network
+value: '{"vlan":101,"clusterNetwork":"mgmt","range":"192.168.101.0/24","rangeV6":"fd01::/120","rangeV6Start":"fd01::10","rangeV6End":"fd01::50"}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>RWX network (dedicated mode):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: harvesterhci.io/v1beta1
+kind: Setting
+metadata:
+  name: rwx-network
+value: '{"share-storage-network":false,"network":{"vlan":102,"clusterNetwork":"mgmt","range":"192.168.102.0/24","rangeV6":"fd02::/120","rangeV6Start":"fd02::10","rangeV6End":"fd02::50"}}'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_verify_the_configuration"><a class="anchor" href="#_verify_the_configuration"></a>Verify the Configuration</h3>
+<div class="paragraph">
+<p>Check that the <code>NetworkAttachmentDefinition</code> contains both ranges, and that Whereabouts created an IP pool for each range. The NAD name prefix is <code>storagenetwork</code> for the storage network.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">kubectl -n harvester-system get network-attachment-definitions -o name | grep storagenetwork
+kubectl -n harvester-system get network-attachment-definitions &lt;nad-name&gt; -o jsonpath='{.spec.config}{"\n"}'
+kubectl -n kube-system get ippools.whereabouts.cni.cncf.io</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output (shortened):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">{"type":"bridge","bridge":"mgmt-br","vlan":100,"ipam":{"type":"whereabouts","ipRanges":[{"range":"192.168.100.0/24"},{"range":"fd00::/120","range_start":"fd00::10","range_end":"fd00::50"}]}}
+
+NAME               AGE
+192.168.100.0-24   26m
+fd00---120         26m</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_verify_a_dual_stack_cluster"><a class="anchor" href="#_verify_a_dual_stack_cluster"></a>Verify a Dual-Stack Cluster</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Check that each node has both an IPv4 and an IPv6 internal IP:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">kubectl get nodes -o jsonpath='{range .items[*]}{.metadata.name}: {.status.addresses}{"\n"}{end}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Check the IP family policy of the Services:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">kubectl get svc -A -o custom-columns="NAME:.metadata.name,FAMILY-POLICY:.spec.ipFamilyPolicy,FAMILIES:.spec.ipFamilies"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>SUSE Virtualization-owned Services show <code>PreferDualStack</code> and <code>[IPv4 IPv6]</code>. On an IPv4-only cluster, the same Services show <code>SingleStack</code> and <code>[IPv4]</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configure_ipv6_on_a_vm_that_uses_the_management_network"><a class="anchor" href="#_configure_ipv6_on_a_vm_that_uses_the_management_network"></a>Configure IPv6 on a VM That Uses the Management Network</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On a dual-stack cluster, a VM that is attached to the management network (<code>masquerade</code> binding) is assigned both an IPv4 and an IPv6 pod IP, and <code>status.interfaces</code> of the VirtualMachineInstance lists both addresses. In the guest, however, the two families behave differently:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>IPv4</strong>: The virtual DHCP server of KubeVirt provides the address and the default gateway, so networking works without extra configuration.</p>
+</li>
+<li>
+<p><strong>IPv6</strong>: The address and the default route are not configured automatically in the guest. Without them, the guest cannot reach addresses outside the masquerade subnet or reply to inbound IPv6 traffic.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This is a <a href="https://kubevirt.io/user-guide/network/interfaces_and_networks/#masquerade-ipv4-and-ipv6-dual-stack-support">known KubeVirt limitation</a> that affects every network that assigns IPv6 addresses to VMs through the masquerade binding (see <a href="https://github.com/kubevirt/kubevirt/issues/19193">kubevirt/kubevirt#19193</a>). SUSE Virtualization does not change this behavior.</p>
+</div>
+<div class="paragraph">
+<p>To work around the limitation, inject a static IPv6 address and a default route into the guest through cloud-init when you create the VM. You do not need to log in to the VM and configure the interface manually.</p>
+</div>
+<div class="paragraph">
+<p>The following <a href="../installation-setup/config/cloudinitcrd.html" class="xref page">cloud configuration</a> was tested with an Ubuntu guest that uses Netplan. The interface name (<code>enp1s0</code>) depends on the guest operating system and the VM hardware, so adjust it to match your VM. The address <code>fd10:0:2::2/120</code> and the gateway <code>fd10:0:2::1</code> belong to the default IPv6 subnet of the KubeVirt masquerade binding.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">#cloud-config
+write_files:
+  - path: /etc/netplan/99-dualstack.yaml
+    permissions: '0600'
+    content: |
+      network:
+        version: 2
+        ethernets:
+          enp1s0:
+            dhcp4: true
+            addresses:
+              - fd10:0:2::2/120
+            routes:
+              - to: default
+                via: fd10:0:2::1
+                metric: 50
+                on-link: true
+
+runcmd:
+  - netplan apply</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After the VM starts, check that the VirtualMachineInstance reports both addresses:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">kubectl get vmi &lt;vm-name&gt; -n &lt;namespace&gt; -o jsonpath='{.status.interfaces[0].ipAddresses}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">["10.52.0.99","fd52::63"]</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>For guest operating systems that do not use Netplan, configure the same address and default route with the network configuration tool of the guest. Because the behavior depends on the guest OS, SUSE Virtualization does not enforce or validate the IPv6 configuration inside the guest.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_upgrades"><a class="anchor" href="#_upgrades"></a>Upgrades</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Clusters that were installed in IPv4-only mode remain IPv4-only after the upgrade. Dual-stack is not enabled automatically.</p>
+</li>
+<li>
+<p>SUSE Virtualization v1.9.x installers enabled IPv6 at the kernel level on all hosts in preparation for dual-stack support. When you upgrade from v1.9.x to v1.10, the upgrade reads <code>install.ipfamilies</code> from the node&#8217;s <code>harvester.config</code>. If IPv6 is not listed (or the setting is absent, as on every cluster installed before dual-stack was selectable), the upgrade writes an override that keeps the IPv6 kernel settings disabled, so IPv6 stays enabled only on nodes that were installed in dual-stack mode. If <code>harvester.config</code> cannot be read, the existing IPv6 settings are left unchanged.</p>
+</li>
+<li>
+<p>Existing settings and resources are unchanged. The IPv6 fields (such as <code>rangeV6</code> and <code>ipFamily</code>) are optional, and are accepted only on dual-stack clusters.</p>
+</li>
+<li>
+<p>In-place migration of an IPv4-only cluster to dual-stack is not supported.</p>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not change the IP family configuration of an existing cluster (for example, the <code>ipFamily</code> of existing resources, the IP families, or the cluster CIDRs), because this can break the system. To run a dual-stack cluster, you must configure dual-stack mode during the initial installation and ensure that all nodes share the same configuration.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_limitations"><a class="anchor" href="#_limitations"></a>Limitations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following limitations apply to dual-stack networking in SUSE Virtualization v1.10.0.</p>
+</div>
+<div class="sect2">
+<h3 id="_components_that_remain_single_stack"><a class="anchor" href="#_components_that_remain_single_stack"></a>Components That Remain Single-Stack</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Kubernetes <code>kubernetes</code> Service</strong>: This Service is always single-stack. Kubernetes does not support dual-stack for this Service.</p>
+</li>
+<li>
+<p><strong>Rancher Manager Services</strong>: The Services that belong to the Rancher management plane (<code>rancher</code>, <code>rancher-internal</code>, <code>rancher-webhook</code>, <code>capi-webhook-service</code>, <code>gitjob</code>, <code>monitoring-fleet-controller</code>, <code>monitoring-gitjob</code>, and <code>imperative-api-extension</code>) are <code>SingleStack</code> with the IPv4 family, so Rancher works in single-stack mode on a dual-stack cluster. The Rancher chart does not expose an <code>ipFamily</code> configuration as of SUSE Virtualization v1.10 (see <a href="https://github.com/harvester/harvester/issues/11614">#11614</a>).</p>
+</li>
+<li>
+<p><strong>Longhorn</strong>: Longhorn works in single-stack mode with the primary (IPv4) family. The Longhorn Services (<code>longhorn-backend</code>, <code>longhorn-frontend</code>, <code>longhorn-admission-webhook</code>, and <code>longhorn-recovery-backend</code>) are <code>SingleStack</code>. Configuring an IPv6 range on the storage network does not change this. For more information, see <a href="https://github.com/harvester/harvester/issues/11628">#11628</a>.</p>
+</li>
+<li>
+<p><strong>Guest clusters that need the network file system</strong>: Because of the Longhorn limitation, guest Kubernetes clusters that need the network file system (RWX volumes through <code>networkfs-manager</code>) are not supported on dual-stack clusters. See <a href="https://github.com/harvester/harvester/issues/11473">#11473</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_features_without_dual_stack_support"><a class="anchor" href="#_features_without_dual_stack_support"></a>Features Without Dual-Stack Support</h3>
+<div class="paragraph">
+<p>The following features do not support dual-stack in v1.10. Use them in IPv4-only mode.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Feature</th>
+<th class="tableblock halign-left valign-top">Status</th>
+<th class="tableblock halign-left valign-top">Tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Load balancers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planned for v1.11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/10767">#10767</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SUSE Virtualization UI (IPv6 display and input)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planned for v1.11 (partial UI support is not available in v1.10). Use <code>kubectl</code> or YAML to configure IPv6 fields.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/10770">#10770</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RWX network file system for guest clusters (<code>networkfs-manager</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocked by the RWX resiliency work and by Longhorn dual-stack support</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/11473">#11473</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kube-OVN VM networks (<code>Dual</code> subnets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kube-OVN has been shown to run in dual-stack mode, but its behavior in that mode is not tested yet. See <a href="../add-ons/kubeovn-operator.html" class="xref page">Kube-OVN Operator</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/11415">#11415</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed DHCP (<code>harvester-vm-dhcp-controller</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planned for a future release</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/10768">#10768</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rancher node driver (guest cluster provisioning)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planned for a future release</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/10758">#10758</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dual-stack Rancher Manager Services</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocked by upstream Rancher. Planned once available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/11614">#11614</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dual-stack Longhorn Services</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocked by upstream Longhorn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/11628">#11628</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dual-stack Fleet Services</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocked by upstream Fleet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/12030">#12030</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Experimental add-ons</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planned for a future release</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/harvester/harvester/issues/12043">#12043</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>IPv6-first and IPv6-only modes are also not supported. The IP family order is always IPv4-first.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_other_limitations"><a class="anchor" href="#_other_limitations"></a>Other Limitations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Dynamic IPv6 addressing only</strong>: Static IPv6 configuration is not supported for the management interface of a node. In dual-stack mode, the IPv6 address is always assigned dynamically using SLAAC or DHCPv6, even when the IPv4 method is <strong>static</strong>. Only the IPv4 address can be configured statically. For more information, see <a href="#_management_interface_addressing">Management Interface Addressing</a>.</p>
+</li>
+<li>
+<p><strong>Host IP inconsistency message</strong>: The host list displays the message "Host IP is inconsistent" for every node on a dual-stack cluster, even though the IPv4 address of the node has not changed. This is a known UI limitation in v1.10. For more information, see <a href="../hosts/hosts.html#_host_ip_inconsistency_message_on_dual_stack_clusters" class="xref page">Host IP Inconsistency Message on Dual-Stack Clusters</a>.</p>
+</li>
+<li>
+<p><strong>Masquerade binding on the management network</strong>: The KubeVirt masquerade binding supports dual-stack, but unlike IPv4, the IPv6 address and default route are not configured automatically in the guest. You must configure them through cloud-init. For more information, see <a href="#_configure_ipv6_on_a_vm_that_uses_the_management_network">Configure IPv6 on a VM That Uses the Management Network</a>.</p>
+</li>
+<li>
+<p><strong>VMs on VM networks (bridge binding)</strong>: Dual-stack behavior for VMs that are attached to VM networks with the bridge binding has not been tested yet. SUSE Virtualization does not assign or manage IPv6 addresses on these networks. A VM can obtain an IPv6 address only from the external network (for example, through SLAAC or DHCPv6) or from a static configuration inside the guest, which depends on the guest operating system.</p>
+</li>
+<li>
+<p><strong>Guest OS configuration</strong>: SUSE Virtualization does not configure IPv6 inside the guest operating system. Ensure that the guest is configured to request or accept IPv6 addresses.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="deep-dive.html">Networking Deep Dive</a></span>
+  <span class="next"><a href="load-balancer.html">Load Balancer</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<script src="../../../../_/js/site.js"></script>
+<script src="../../../../_/js/nav-menu-toggle.js"></script>
+<script src="../../../../_/js/product-release.js"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/vendor/lunr-languages.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+<script src="../../../../_/js/vendor/langSelection.js"></script>
+<script async src="../../../../_/js/vendor/tabs.js"></script>
+
+
+<script src="../../../../_/js/CNLanguageSwitcher.js"></script>
+  </body>
+</html>
